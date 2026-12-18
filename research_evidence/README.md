@@ -15,7 +15,7 @@ Experimental results and reproducibility files for *Graph-Based Multimodal Fusio
 | Without global token | 72.84 |
 | Without conflict features and auxiliary BCE | 70.94 |
 
-The original checkpoint was selected at epoch 7. Re-evaluation on 500 development samples yielded an AUROC of 0.749968 and an accuracy of 61.80% at a threshold of 0.5.
+The original checkpoint was selected at epoch 7. Re-evaluation on 500 development samples yielded an AUROC of 0.749968.
 
 ## Ablation study
 
@@ -43,7 +43,7 @@ pip install scikit-learn
 python verification/verify_predictions.py
 ```
 
-The script recomputes AUROC and accuracy from the saved predictions. It does not perform model inference. The notebook requires the original implementation, dataset and model checkpoints for GPU evaluation.
+The script recomputes AUROC from the saved predictions. It does not perform model inference. The notebook requires the original implementation, dataset and model checkpoints for GPU evaluation.
 
 The original Git LFS checkpoint has SHA-256 `ca45ef590ea27bdec1081fcb387403a31f480de4b01eb609f2de7d47e22ccd5f` (2,093,243,057 bytes). The earlier Colab verification reported a matching hash. Large checkpoint binaries are stored separately.
 
