@@ -1,0 +1,9 @@
+{
+  "variant": "no_ti_edges",
+  "seed": 42,
+  "best_dev_auc": 0.722288,
+  "best_epoch": 4,
+  "epochs_completed": 9,
+  "checkpoint": "/content/drive/MyDrive/Hateful_Memes_Research_Results/v2_no_ti_edges_seed42_best.pt",
+  "notes": "4-layer fine-tuned CLIP v2 matched study; selected best dev epoch"
+}

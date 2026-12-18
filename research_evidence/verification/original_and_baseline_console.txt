@@ -1,0 +1,27 @@
+=== Uploaded notebook cell index 6 (saved stdout; not newly executed) ===
+Found: /content/drive/MyDrive/best_graphormer.pt
+Size: 2093.24 MB
+Loading checkpoint...
+
+Checkpoint loaded successfully.
+Path: /content/drive/MyDrive/best_graphormer.pt
+Size: 2.09 GB
+Epoch: 7
+Best AUROC: 0.7495839999999999
+Configuration: {'input_dim': 768, 'text_dim': 768, 'vision_dim': 1024, 'd_model': 256, 'num_heads': 8, 'num_layers': 4, 'dropout': 0.3, 'modality_drop': 0.15, 'top_k': 8, 'clip_backbone': 'openai/clip-vit-large-patch14', 'clip_layer_idx': -2}
+State keys: ['best_auc', 'clip_state', 'config', 'current_auc', 'epoch', 'image_proj_state', 'model_state', 'optimizer_state', 'scheduler_state', 'text_proj_state']
+
+=== Uploaded notebook cell index 10 (saved stdout; not newly executed) ===
+RECOMPUTED DEV AUROC: 0.749968
+DEV ACCURACY at 0.5: 0.6180
+Prediction CSV: /content/drive/MyDrive/Hateful_Memes_Research_Results/v2_original_dev_predictions.csv
+MATCH: score is consistent with reported 0.749584 (within 0.001).
+
+=== Uploaded notebook cell index 12 (saved stdout; not newly executed) ===
+Loaded 1000 samples from /content/data/test.jsonl
+Saved test predictions: /content/drive/MyDrive/Hateful_Memes_Research_Results/v2_test_predictions.csv n= 1000
+NO TEST AUROC: hidden labels were not available.
+
+=== Uploaded notebook cell index 15 (saved stdout; not newly executed) ===
+RECOMPUTED frozen CLIP + MLP dev AUROC: 0.728904
+This is distinct from a fine-tuned CLIP + MLP baseline.

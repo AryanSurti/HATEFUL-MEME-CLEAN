@@ -1,0 +1,9 @@
+{
+  "variant": "no_graph",
+  "seed": 42,
+  "best_dev_auc": 0.712368,
+  "best_epoch": 4,
+  "epochs_observed_in_uploaded_history": 9,
+  "stopping": "Manual stop reported by author; not automatic early stopping.",
+  "source": "Uploaded history and checkpoint metadata agree. Derived audit summary; not an original Colab-generated summary."
+}

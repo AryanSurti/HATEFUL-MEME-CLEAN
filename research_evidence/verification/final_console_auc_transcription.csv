@@ -1,0 +1,21 @@
+variant,seed,epoch,dev_auc,source
+no_ti_edges,42,1,0.618120,author supplied console
+no_ti_edges,42,2,0.689312,author supplied console
+no_ti_edges,42,3,0.712336,author supplied console
+no_ti_edges,42,4,0.722288,author supplied console
+no_ti_edges,42,5,0.687248,author supplied console
+no_ti_edges,42,6,0.698352,author supplied console
+no_ti_edges,42,7,0.703952,author supplied console
+no_ti_edges,42,8,0.705352,author supplied console
+no_ti_edges,42,9,0.701448,author supplied console
+no_ti_edges,42,10,0.701800,author supplied console
+no_ti_edges,42,11,0.698512,author supplied console
+no_ti_edges,42,12,0.694896,author supplied console
+no_global,42,1,0.616984,author supplied console
+no_global,42,2,0.686200,author supplied console
+no_global,42,3,0.708952,author supplied console
+no_global,42,4,0.728416,author supplied console
+no_global,42,5,0.700888,author supplied console
+no_global,42,6,0.712488,author supplied console
+no_global,42,7,0.722088,author supplied console
+no_global,42,8,0.709192,author supplied console
