@@ -24,4 +24,4 @@ python verify_model.py
 
 The verifier checks the file size and SHA-256 against the archived manifest, without deserializing the checkpoint. A matching hash establishes file identity, not predictive performance. See [checkpoint manifest](research_evidence/verification/checkpoint_manifest.csv) and [archived evidence](research_evidence/README.md) for provenance.
 
-The standalone demo architecture differs from the original notebook architecture. The checkpoint must be evaluated using the original architecture reconstructed in the evaluation notebook. No independent test AUROC is available.
+The superseded standalone demo is excluded from the public source tree. The checkpoint must be evaluated using the architecture defined in `Train_Graphormer_v2_Colab.ipynb` and loaded by the evaluation notebook. No independent test AUROC is available.

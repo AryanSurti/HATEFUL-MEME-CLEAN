@@ -34,8 +34,9 @@ This recomputes AUROC and average precision from archived labels and prediction 
 
 - [Experimental evidence and component-removal results](research_evidence/README.md)
 - [Recorded results and provenance](research_evidence/results.csv)
+- [Original training notebook (AUROC-focused public copy)](Train_Graphormer_v2_Colab.ipynb)
 - [Evaluation and experimental notebook](research_evidence/notebooks/Hateful_Memes_Colab_Corrected.ipynb)
 - [Architecture and training configuration](TECHNICAL_DOCUMENTATION.txt)
 - [Checkpoint verification](PROOF.md)
 
-The standalone demonstration code in `demo.py` and `src/` uses a different forward path from the original training notebook. It is retained for reference and is not the implementation used to establish the reported checkpoint scores. Dataset access is subject to the original Hateful Memes benchmark terms.
+The original training notebook defines the manuscript architecture. The evaluation notebook uses those definitions; the superseded standalone demonstration has been moved out of the public source tree. The frozen CLIP baseline source is included in `src/`. Dataset access is subject to the original Hateful Memes benchmark terms.
