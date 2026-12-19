@@ -1,3 +1,5 @@
+AUROC-focused excerpt of archived console output. The full original output is retained in this file's Git history; saved prediction files are unchanged.
+
 === Uploaded notebook cell index 6 (saved stdout; not newly executed) ===
 Found: /content/drive/MyDrive/best_graphormer.pt
 Size: 2093.24 MB
@@ -13,7 +15,7 @@ State keys: ['best_auc', 'clip_state', 'config', 'current_auc', 'epoch', 'image_
 
 === Uploaded notebook cell index 10 (saved stdout; not newly executed) ===
 RECOMPUTED DEV AUROC: 0.749968
-DEV ACCURACY at 0.5: 0.6180
+[Threshold-dependent metric omitted from this AUROC-focused excerpt.]
 Prediction CSV: /content/drive/MyDrive/Hateful_Memes_Research_Results/v2_original_dev_predictions.csv
 MATCH: score is consistent with reported 0.749584 (within 0.001).
 
