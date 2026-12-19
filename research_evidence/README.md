@@ -43,6 +43,6 @@ python -m pip install scikit-learn
 python research_evidence/verification/verify_predictions.py
 ```
 
-This recomputes ranking metrics from archived prediction records without new model inference. The original Git LFS checkpoint is identified in the manifest by SHA-256 and size. Dataset and checkpoint access are needed to perform a new inference run.
+This recomputes ranking metrics from archived prediction records without new model inference. The default output is AUROC and average precision; add `--operating-point` only to reproduce the threshold-dependent analysis in Section IV-B of the manuscript. The default threshold has low recall and is not independently validated. The original Git LFS checkpoint is identified in the manifest by SHA-256 and size. Dataset and checkpoint access are needed to perform a new inference run.
 
 The original training notebook and standalone demonstration code have different forward paths. The notebook snapshot and supporting archives are retained as evidence rather than treated as a new matched training study.
