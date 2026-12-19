@@ -17,6 +17,8 @@ The proposed architecture extracts penultimate CLIP ViT-L/14 text-token and imag
 
 Average precision from the same saved development predictions: **0.70815**.
 
+Post hoc development threshold selection using Youden's index gives **0.26733**, with recall **77.20%** and F1-score **72.83%** (default threshold: recall 34.80%, F1-score 47.67%). Ranking metrics are unchanged. This operating point is selected and evaluated on the same development partition and is not independently validated. See [operating-point results](research_evidence/README.md#development-set-operating-points).
+
 The original checkpoint and recomputed values refer to the same model, not separate runs. The benchmark configuration contains 8,500 training and 500 development examples. The development partition is used for checkpoint selection and reporting; there is no verified independent test AUROC. Comparisons use unmatched training protocols and one seed. No state-of-the-art or operational moderation claim is made.
 
 ## Reproduce reported development ranking metrics
@@ -26,6 +28,8 @@ git clone https://github.com/AryanSurti/HATEFUL-MEME-CLEAN.git
 cd HATEFUL-MEME-CLEAN
 python -m pip install scikit-learn
 python research_evidence/verification/verify_predictions.py
+# Optional: reproduce both decision thresholds
+python research_evidence/verification/verify_predictions.py --operating-point
 ```
 
 This recomputes AUROC and average precision from archived labels and prediction scores, without retraining or performing new inference.

@@ -13,6 +13,21 @@ Accompanies *Graphormer-Inspired Multimodal Fusion with Conflict Modeling for Ha
 
 Average precision from the saved development predictions is **0.70815**. The 500 development examples contain 250 of each class. No independent test AUROC is available; the 1,000 test predictions have no labels.
 
+## Development-set operating points
+
+| Metric | Default | Youden-selected |
+|---|---:|---:|
+| Threshold | 0.50000 | 0.26733 |
+| Precision | 75.65% | 68.93% |
+| Recall | 34.80% | 77.20% |
+| Specificity | 88.80% | 65.20% |
+| F1-score | 47.67% | 72.83% |
+| Youden's index | 0.236 | 0.424 |
+| AUROC | 0.74997 | 0.74997 |
+| Average precision | 0.70815 | 0.70815 |
+
+The selected threshold is the unique maximizer of Youden's index (TPR minus FPR) over distinct development scores and the all-negative operating point. Its full value is `0.2673332989215851`; the displayed rounding produces the same classifications. Confusion counts (TP, TN, FP, FN) are (87, 222, 28, 163) at the default threshold and (193, 163, 87, 57) at the selected threshold. Both use the same original checkpoint predictions. No weights were changed, no retraining was performed, and no independent threshold validation is available.
+
 ## Exploratory component removal
 
 | Configuration | Development AUROC | Best epoch |
@@ -40,8 +55,9 @@ Run from the repository root:
 ```bash
 python -m pip install scikit-learn
 python research_evidence/verification/verify_predictions.py
+python research_evidence/verification/verify_predictions.py --operating-point
 ```
 
-This recomputes ranking metrics from archived prediction records without new model inference. The default output is AUROC and average precision; add `--operating-point` only to reproduce the threshold-dependent analysis in Section IV-B of the manuscript. The default threshold has low recall and is not independently validated. The original Git LFS checkpoint is identified in the manifest by SHA-256 and size. Dataset and checkpoint access are needed to perform a new inference run.
+This recomputes ranking metrics from archived prediction records without new model inference. The default output is AUROC and average precision; add `--operating-point` only to reproduce the threshold-dependent analysis in Section IV-B of the manuscript. The flag computes both the default and Youden-selected operating points; the selected threshold has not been independently validated. The original Git LFS checkpoint is identified in the manifest by SHA-256 and size. Dataset and checkpoint access are needed to perform a new inference run.
 
 The included original training notebook defines the manuscript's architecture. Its public copy omits redundant accuracy and progress output; its training and AUROC-based checkpoint selection logic are unchanged. The evaluation notebook has been curated to use the public repository and remove obsolete demonstration and debugging steps; it has not been rerun end to end after these changes. The supporting archives remain evidence, not a new matched training study.
