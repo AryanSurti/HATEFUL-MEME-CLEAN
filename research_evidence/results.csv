@@ -1,6 +1,6 @@
 experiment,dev_auroc,source,best_epoch,evidence_status
 Original Graphormer,0.749584,original checkpoint recorded metadata,7,recorded result
-Original Graphormer independent evaluation,0.749968,uploaded 500 labeled dev predictions,7,recomputed from CSV
+Original Graphormer same-checkpoint prediction recomputation,0.749968,uploaded 500 labeled dev predictions,7,recomputed from CSV; not independent inference
 Frozen CLIP + MLP,0.728904,saved notebook evaluation stdout,,reported evaluation; checkpoint metadata separately 0.729384
 Fine-tuned CLIP + MLP,0.718480,history summary and checkpoint,5,consistent
 No Graph,0.712368,history and checkpoint,4,consistent; derived summary
