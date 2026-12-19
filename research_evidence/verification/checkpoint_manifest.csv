@@ -6,4 +6,3 @@ v2_no_ti_edges_seed42_best.pt,264265794,62e65ba6e1ac1660969da86a391720f1174243fe
 v2_no_global_seed42_best.pt,264265396,32bfd835dc27d0bad5e1e0f484a58f12719b20843da3aa9e943b3f5ce36cd42e,no_global,42,3,0.708952,3159044,older checkpoint; NOT the reported final best
 v2_no_conflict_seed42_best.pt,264265794,b8d05cef5e8c08ff05ce5020308392808fbfc9a7d0aa8449103be77ac52e0122,no_conflict,42,4,0.709416,3159044,uploaded checkpoint inspected
 best_graphormer.pt,2093243057,ca45ef590ea27bdec1081fcb387403a31f480de4b01eb609f2de7d47e22ccd5f,original,42,7,0.749584,,original Git LFS pointer checked; original binary hash match reported previously by author
-v2_full_seed42_best.pt,264264337,d83169d0ddcdfab18fd6c60c03f19cb04a46ac13d356b87d7232420c3b46e5a6,full,42,4,0.724216,3159044,preliminary disputed run; validity as a matched control unresolved

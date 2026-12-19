@@ -18,13 +18,12 @@ Average precision from the saved development predictions is **0.70815**. The 500
 | Configuration | Development AUROC | Best epoch |
 |---|---:|---:|
 | Original complete architecture (reference) | 0.74958 | 7 |
-| Preliminary full configuration (disputed) | 0.72422 | 4 |
 | Without graph reasoning layers | 0.71237 | 4 |
 | Without text–image edge bias | 0.72229 | 4 |
 | Without global token | 0.72842 | 4 |
 | Without conflict features and auxiliary BCE | 0.70942 | 4 |
 
-The original checkpoint is not a validated matched control. The preliminary full configuration is disputed. The no-graph run was manually stopped; the text–image edge archive ends at epoch 9, with later console evidence through epoch 12. The no-global archive ends at epoch 3 (0.708952); the epoch-4 score is supported by final console evidence only. The no-conflict variant retains the similarity loss. Removing text–image edge biases does not eliminate dense cross-modal attention.
+The original checkpoint is not a validated matched control. An author-identified diagnostic full-model run was excluded from the experimental results because it was not a valid replication of the original checkpoint or a verified matched control. No validated matched full-model control is available. The no-graph run was manually stopped; the text–image edge archive ends at epoch 9, with later console evidence through epoch 12. The no-global archive ends at epoch 3 (0.708952); the epoch-4 score is supported by final console evidence only. The no-conflict variant retains the similarity loss. Removing text–image edge biases does not eliminate dense cross-modal attention.
 
 The runs use seed 42 and differ in training protocols and stopping conditions. These observations do not establish causal component gains, statistical significance or independent generalization.
 

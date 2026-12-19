@@ -7,4 +7,3 @@ No Graph,0.712368,history and checkpoint,4,consistent; derived summary
 No Text-Image Edges,0.722288,history summary checkpoint and author final console,4,best score consistent; uploaded history stops at epoch 9 vs console epoch 12
 No Global Token,0.728416,author final console,4,reported final score; uploaded history and checkpoint only reach epoch 3
 No Conflict Features and Auxiliary BCE,0.709416,history summary and checkpoint,4,consistent; similarity loss retained
-Preliminary disputed full run,0.724216,uploaded history summary and checkpoint,4,configuration disputed; eligibility as control unresolved
