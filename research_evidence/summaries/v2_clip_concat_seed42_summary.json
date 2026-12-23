@@ -4,6 +4,6 @@
   "best_dev_auc": 0.71848,
   "best_epoch": 5,
   "epochs_completed": 13,
-  "checkpoint": "/content/drive/MyDrive/Hateful_Memes_Research_Results/v2_clip_concat_seed42_best.pt",
-  "notes": "4-layer fine-tuned CLIP v2 matched study; selected best dev epoch"
+  "checkpoint": "v2_clip_concat_seed42_best.pt",
+  "notes": "Fine-tuned CLIP + MLP baseline. The best epoch was selected by development AUROC."
 }

@@ -2,7 +2,7 @@ Graphormer-Inspired Multimodal Fusion with Conflict Modeling for Hateful Meme De
 ====================================================================================
 
 Scope: manuscript architecture, experimental configuration and reproducibility.
-The original training implementation is distinct from the standalone demo modules.
+The training notebook defines the model used for checkpoint evaluation.
 
 1. Input and graph construction
    - Paired RGB meme image and supplied caption; no OCR stage.
@@ -55,11 +55,5 @@ The original training implementation is distinct from the standalone demo module
    - Baseline results and their evidence limitations are in
      research_evidence/README.md and research_evidence/results.csv.
    - No labeled independent test results or multi-seed estimates are available.
-   - Original and later experiments use unmatched training protocols.
+   - The CLIP baselines use separate training protocols.
    - Saved predictions verify the ranking calculations, not new inference.
-
-6. Implementation distinction
-   The standalone demonstration uses raw cross-modal weights, post-normalized
-   residual blocks and a different classifier readout. It must not be treated
-   as the manuscript's trained architecture. Refer to the reconstructed
-   original model in the research evidence notebook for evaluation.

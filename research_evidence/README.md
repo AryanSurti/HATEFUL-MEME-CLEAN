@@ -28,19 +28,24 @@ Average precision from the saved development predictions is **0.70815**. The 500
 
 The selected threshold is the unique maximizer of Youden's index (TPR minus FPR) over distinct development scores and the all-negative operating point. Its full value is `0.2673332989215851`; the displayed rounding produces the same classifications. Confusion counts (TP, TN, FP, FN) are (87, 222, 28, 163) at the default threshold and (193, 163, 87, 57) at the selected threshold. Both use the same original checkpoint predictions. No weights were changed, no retraining was performed, and no independent threshold validation is available.
 
-## Scope
+## What the files cover
 
-The earlier exploratory component-removal runs used a different training protocol. They are excluded from this release and remain available in Git history for provenance. The baseline comparisons use different training protocols and do not establish causal component gains.
+The [results table](results.csv) covers the original checkpoint and two CLIP baselines. The baselines use different training protocols. Their scores alone cannot isolate the contribution of an individual Graphormer component.
 
-## Reproducibility files
+| Task | Files |
+|---|---|
+| Check development metrics | [Development predictions](predictions/v2_original_dev_predictions.csv) and [verification script](verification/verify_predictions.py) |
+| Inspect unlabeled scores | [Test predictions](predictions/v2_test_predictions.csv) |
+| Identify model files | [Checkpoint manifest](verification/checkpoint_manifest.csv) |
+| Review recorded evaluations | [Original and frozen CLIP console output](verification/original_and_baseline_console.txt) |
+| Check fine-tuned CLIP selection | [Epoch history](histories/v2_clip_concat_seed42_history.csv) and [summary](summaries/v2_clip_concat_seed42_summary.json) |
+| Run evaluation or the optional baseline | [Colab notebook](notebooks/Hateful_Memes_Colab_Corrected.ipynb) |
 
-- [Results table](results.csv): recorded scores and source status.
-- [Saved predictions](predictions/): labels and scores for development; unlabeled test scores.
-- [Evaluation and experimental notebook](notebooks/Hateful_Memes_Colab_Corrected.ipynb): reconstructed original evaluation architecture and optional fine-tuned CLIP baseline.
-- [Archived histories](histories/) and [summaries](summaries/): provenance of recorded best epochs and scores.
-- [Verification artifacts](verification/): checkpoint manifest and original and baseline console records.
+The frozen CLIP evaluation produced 0.728904. Its checkpoint metadata records 0.729384. The results table uses the evaluation output. The fine-tuned CLIP history peaks at 0.718480 in epoch 5.
 
-Run from the repository root:
+## Recompute metrics
+
+Run from the repository root.
 
 ```bash
 python -m pip install scikit-learn
@@ -48,6 +53,6 @@ python research_evidence/verification/verify_predictions.py
 python research_evidence/verification/verify_predictions.py --operating-point
 ```
 
-This recomputes ranking metrics from archived prediction records without new model inference. The default output is AUROC and average precision; add `--operating-point` only to reproduce the threshold-dependent analysis in Section IV-B of the manuscript. The flag computes both the default and Youden-selected operating points; the selected threshold has not been independently validated. The original Git LFS checkpoint is identified in the manifest by SHA-256 and size. Dataset and checkpoint access are needed to perform a new inference run.
+This recomputes ranking metrics from archived prediction records without new model inference. The default output is AUROC and average precision; add `--operating-point` to reproduce the threshold analysis. The flag computes both the default and Youden-selected operating points; the selected threshold has not been independently validated. The original Git LFS checkpoint is identified in the manifest by SHA-256 and size. Dataset and checkpoint access are needed to perform a new inference run.
 
-The included original training notebook defines the manuscript's architecture. Its public copy omits redundant accuracy and progress output; its training and AUROC-based checkpoint selection logic are unchanged. The evaluation notebook has been curated to use the public repository and remove obsolete demonstration and debugging steps; it has not been rerun end to end after these changes.
+The [original training notebook](../Train_Graphormer_v2_Colab.ipynb) supplies the model definitions. The evaluation notebook has not been rerun end to end after editing.
