@@ -36,7 +36,7 @@ This recomputes AUROC and average precision from archived labels and prediction 
 
 ## Research materials
 
-- [Experimental evidence and component-removal results](research_evidence/README.md)
+- [Experimental evidence and baseline results](research_evidence/README.md)
 - [Recorded results and provenance](research_evidence/results.csv)
 - [Original training notebook (AUROC-focused public copy)](Train_Graphormer_v2_Colab.ipynb)
 - [Evaluation and experimental notebook](research_evidence/notebooks/Hateful_Memes_Colab_Corrected.ipynb)

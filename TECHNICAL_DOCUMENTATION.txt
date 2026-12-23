@@ -52,7 +52,7 @@ The original training implementation is distinct from the standalone demo module
    - Saved development predictions: AUROC 0.74997, average precision 0.70815.
    - Frozen CLIP + MLP recorded evaluation: 0.72890.
    - Fine-tuned CLIP + MLP: 0.71848.
-   - Component-removal results and their evidence limitations are in
+   - Baseline results and their evidence limitations are in
      research_evidence/README.md and research_evidence/results.csv.
    - No labeled independent test results or multi-seed estimates are available.
    - Original and later experiments use unmatched training protocols.

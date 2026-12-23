@@ -1,8 +1,4 @@
 filename,bytes,sha256,checkpoint_variant,seed,best_epoch,stored_best_auc,stored_graph_layer_parameter_elements,status
 baseline_clip_mlp_seed42 (1).pt,3418342,e8544d59a963326a60783aeb1bceb927a159cc4bad168f722683d72c5b68acd1,,,,0.729384,0,uploaded frozen baseline inspected
 v2_clip_concat_seed42_best.pt,248574139,3cf0e378d8cee079323a19e6a38fee9d124b3e0f2df2328c0aa4e53381e95c36,clip_concat,42,5,0.71848,0,uploaded checkpoint inspected
-v2_no_graph_seed42_best.pt,264265197,c45070a49d82915728dba201b384310ee47168f084de4e4374d3405f92fec925,no_graph,42,4,0.712368,3159044,uploaded checkpoint inspected; graph layers bypassed by variant
-v2_no_ti_edges_seed42_best.pt,264265794,62e65ba6e1ac1660969da86a391720f1174243fe98343b99fdeb60ce17ab51ad,no_ti_edges,42,4,0.722288,3159044,uploaded checkpoint inspected
-v2_no_global_seed42_best.pt,264265396,32bfd835dc27d0bad5e1e0f484a58f12719b20843da3aa9e943b3f5ce36cd42e,no_global,42,3,0.708952,3159044,older checkpoint; NOT the reported final best
-v2_no_conflict_seed42_best.pt,264265794,b8d05cef5e8c08ff05ce5020308392808fbfc9a7d0aa8449103be77ac52e0122,no_conflict,42,4,0.709416,3159044,uploaded checkpoint inspected
 best_graphormer.pt,2093243057,ca45ef590ea27bdec1081fcb387403a31f480de4b01eb609f2de7d47e22ccd5f,original,42,7,0.749584,,original Git LFS pointer checked; original binary hash match reported previously by author
