@@ -13,6 +13,12 @@ Accompanies *Graphormer-Inspired Multimodal Fusion with Conflict Modeling for Ha
 
 Average precision from the saved development predictions is **0.70815**. The 500 development examples contain 250 of each class. No independent test AUROC is available; the 1,000 test predictions have no labels.
 
+## Graphormer ablations
+
+The [five ablations](ablations/README.md) use FP32, seed 42, batch size 16, gradient accumulation 2 and patience 8. The [run summary](ablations/results.csv) records the best development AUROC, best epoch, completed epochs and stopping status. Four runs reached the early-stopping condition. The global-context run was interrupted during epoch 18 and its result uses the 17 completed epochs.
+
+The original checkpoint predates this series. No additional full-model control was trained in this batch. The ablation folders contain the training source and logs. Weights and individual prediction scores for these runs are excluded.
+
 ## Development-set operating points
 
 | Metric | Default | Youden-selected |
@@ -30,7 +36,7 @@ The selected threshold is the unique maximizer of Youden's index (TPR minus FPR)
 
 ## What the files cover
 
-The [results table](results.csv) covers the original checkpoint and two CLIP baselines. The baselines use different training protocols. Their scores alone cannot isolate the contribution of an individual Graphormer component.
+The [results table](results.csv) covers the original checkpoint, two CLIP baselines and five single-seed Graphormer ablations. The baselines use different training protocols. Their scores alone cannot isolate the contribution of an individual Graphormer component.
 
 | Task | Files |
 |---|---|
@@ -50,6 +56,14 @@ The [manifest](verification/checkpoint_manifest.csv) lists three file identities
 The frozen baseline was archived as `baseline_clip_mlp_seed42 (1).pt`. The evaluation notebook also accepts `baseline_clip_mlp_seed42.pt` after verifying the hash. The fine-tuned baseline has a separate history and summary. Batch size 2, accumulation 16 and mixed precision in Part D apply only to that baseline.
 
 For a new evaluation, run Part A with trusted weights and an authorized dataset. The notebook writes each setup's outputs to a fresh folder under `Hateful_Memes_Research_Results/evaluations/` in My Drive. Keep the saved prediction CSVs in this repository unchanged when comparing new runs.
+
+## Verify the ablation histories
+
+From the repository root, run the following command with Python 3. It checks the saved logs and both result tables without loading any model.
+
+```bash
+python research_evidence/verification/verify_ablations.py
+```
 
 ## Recompute metrics
 

@@ -3,3 +3,8 @@ Original Graphormer,0.749584,original checkpoint recorded metadata,7,recorded re
 Original Graphormer same-checkpoint prediction recomputation,0.749968,uploaded 500 labeled dev predictions,7,recomputed from CSV; not independent inference
 Frozen CLIP + MLP,0.728904,saved notebook evaluation stdout,,reported evaluation; checkpoint metadata separately 0.729384
 Fine-tuned CLIP + MLP,0.718480,history summary and checkpoint,5,consistent
+Without structural attention bias,0.735872,ablations/no_bias/history.csv,12,seed 42 FP32 - 20 completed epochs - early stopping
+Without token–patch edge biases,0.731360,ablations/no_ti_edges/history.csv,4,seed 42 FP32 - 12 completed epochs - early stopping
+Without global context,0.727392,ablations/no_global/history.csv,11,seed 42 FP32 - 17 completed epochs - manually interrupted during epoch 18
+Without the auxiliary conflict loss,0.721424,ablations/no_conflict_loss_only/history.csv,4,seed 42 FP32 - 12 completed epochs - early stopping
+Without graph attention layers,0.715744,ablations/no_graph/history.csv,5,seed 42 FP32 - 13 completed epochs - early stopping

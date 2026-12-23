@@ -21,6 +21,22 @@ Post hoc development threshold selection using Youden's index gives **0.26733**,
 
 Both proposed-model rows refer to one checkpoint. The saved predictions give an AUROC 0.000384 above the value in the checkpoint. The reason for this difference is unconfirmed. The benchmark configuration contains 8,500 training and 500 development examples. The development partition is used for checkpoint selection and reporting; there is no verified independent test AUROC. The CLIP baselines use separate training protocols. Each reported training result comes from one seed. No state-of-the-art or operational moderation claim is made.
 
+## Graphormer ablations
+
+Each variant was trained once with seed 42, FP32, batch size 16 and two gradient accumulation steps. Scores are the highest development AUROC observed in each run.
+
+| Variant | Dev AUROC | Best epoch | Completed epochs |
+|---|---:|---:|---:|
+| [Without structural attention bias](research_evidence/ablations/no_bias/history.csv) | 0.735872 | 12 | 20 |
+| [Without token–patch edge biases](research_evidence/ablations/no_ti_edges/history.csv) | 0.731360 | 4 | 12 |
+| [Without global context](research_evidence/ablations/no_global/history.csv) | 0.727392 | 11 | 17 (interrupted) |
+| [Without the auxiliary conflict loss](research_evidence/ablations/no_conflict_loss_only/history.csv) | 0.721424 | 4 | 12 |
+| [Without graph attention layers](research_evidence/ablations/no_graph/history.csv) | 0.715744 | 5 | 13 |
+
+The global-context run was stopped manually during epoch 18. The original epoch-7 checkpoint serves as a historical reference. This series has no new full-model control, so the score differences are descriptive.
+
+[Variant definitions, training scripts and verification](research_evidence/ablations/README.md)
+
 ## Reproduce reported development ranking metrics
 
 The saved CSVs are sufficient for this check. Download the [source ZIP](https://github.com/AryanSurti/HATEFUL-MEME-CLEAN/archive/refs/heads/main.zip) and open the extracted folder, or use the shell commands below. The clone command skips the large checkpoint download.

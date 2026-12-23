@@ -1,0 +1,6 @@
+variant,best_dev_auc,best_epoch,epochs_completed,status
+no_bias,0.735872,12,20,early_stopping
+no_ti_edges,0.731360,4,12,early_stopping
+no_global,0.727392,11,17,interrupted_during_epoch_18
+no_conflict_loss_only,0.721424,4,12,early_stopping
+no_graph,0.715744,5,13,early_stopping

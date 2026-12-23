@@ -1,0 +1,1 @@
+Manually interrupted during epoch 18. Best score derived from 17 completed epochs.
