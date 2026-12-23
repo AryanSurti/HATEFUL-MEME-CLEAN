@@ -6,10 +6,10 @@ Accompanies *Graphormer-Inspired Multimodal Fusion with Conflict Modeling for Ha
 
 | Configuration | Development AUROC | Evidence |
 |---|---:|---|
-| Original selected checkpoint | 0.74958 | Epoch 7 checkpoint metadata |
-| Same checkpoint, saved predictions | 0.74997 | Recomputed on 500 labeled examples |
-| Frozen CLIP + MLP | 0.72890 | Recorded evaluation |
-| Fine-tuned CLIP + MLP | 0.71848 | History, summary and checkpoint |
+| Original selected checkpoint | 0.749584 | Epoch 7 checkpoint metadata |
+| Same checkpoint, saved predictions | 0.749968 | Recomputed on 500 labeled examples |
+| Frozen CLIP + MLP | 0.728904 | Recorded evaluation |
+| Fine-tuned CLIP + MLP | 0.718480 | History, summary and checkpoint manifest |
 
 Average precision from the saved development predictions is **0.70815**. The 500 development examples contain 250 of each class. No independent test AUROC is available; the 1,000 test predictions have no labels.
 
@@ -42,6 +42,14 @@ The [results table](results.csv) covers the original checkpoint and two CLIP bas
 | Run evaluation or the optional baseline | [Colab notebook](notebooks/Hateful_Memes_Colab_Corrected.ipynb) |
 
 The frozen CLIP evaluation produced 0.728904. Its checkpoint metadata records 0.729384. The results table uses the evaluation output. The fine-tuned CLIP history peaks at 0.718480 in epoch 5.
+
+## Checkpoint availability
+
+The [manifest](verification/checkpoint_manifest.csv) lists three file identities. Only `best_graphormer.pt` has a Git LFS pointer in this public repository. Access to its binary depends on Git LFS availability. Neither CLIP baseline binary is included.
+
+The frozen baseline was archived as `baseline_clip_mlp_seed42 (1).pt`. The evaluation notebook also accepts `baseline_clip_mlp_seed42.pt` after verifying the hash. The fine-tuned baseline has a separate history and summary. Batch size 2, accumulation 16 and mixed precision in Part D apply only to that baseline.
+
+For a new evaluation, run Part A with trusted weights and an authorized dataset. The notebook writes each setup's outputs to a fresh folder under `Hateful_Memes_Research_Results/evaluations/` in My Drive. Keep the saved prediction CSVs in this repository unchanged when comparing new runs.
 
 ## Recompute metrics
 

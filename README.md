@@ -10,22 +10,29 @@ The proposed architecture extracts penultimate CLIP ViT-L/14 text-token and imag
 
 | Model | Development AUROC |
 |---|---:|
-| Proposed — selected checkpoint (epoch 7) | **0.74958** |
-| Proposed — recomputed from saved predictions | 0.74997 |
-| Frozen CLIP + MLP (recorded evaluation) | 0.72890 |
-| Fine-tuned CLIP + MLP | 0.71848 |
+| Proposed — checkpoint metadata (epoch 7) | **0.749584 (74.96%)** |
+| Proposed — recomputed from saved predictions | 0.749968 |
+| Frozen CLIP + MLP (recorded evaluation) | 0.728904 |
+| Fine-tuned CLIP + MLP | 0.718480 |
 
 Average precision from the same saved development predictions: **0.70815**.
 
 Post hoc development threshold selection using Youden's index gives **0.26733**, with recall **77.20%** and F1-score **72.83%** (default threshold: recall 34.80%, F1-score 47.67%). Ranking metrics are unchanged. This operating point is selected and evaluated on the same development partition and is not independently validated. See [operating-point results](research_evidence/README.md#development-set-operating-points).
 
-The original checkpoint and recomputed values refer to the same model, not separate runs. The benchmark configuration contains 8,500 training and 500 development examples. The development partition is used for checkpoint selection and reporting; there is no verified independent test AUROC. The CLIP baselines use separate training protocols. Each reported training result comes from one seed. No state-of-the-art or operational moderation claim is made.
+Both proposed-model rows refer to one checkpoint. The saved predictions give an AUROC 0.000384 above the value in the checkpoint. The reason for this difference is unconfirmed. The benchmark configuration contains 8,500 training and 500 development examples. The development partition is used for checkpoint selection and reporting; there is no verified independent test AUROC. The CLIP baselines use separate training protocols. Each reported training result comes from one seed. No state-of-the-art or operational moderation claim is made.
 
 ## Reproduce reported development ranking metrics
 
+The saved CSVs are sufficient for this check. Download the [source ZIP](https://github.com/AryanSurti/HATEFUL-MEME-CLEAN/archive/refs/heads/main.zip) and open the extracted folder, or use the shell commands below. The clone command skips the large checkpoint download.
+
 ```bash
-git clone https://github.com/AryanSurti/HATEFUL-MEME-CLEAN.git
+GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/AryanSurti/HATEFUL-MEME-CLEAN.git
 cd HATEFUL-MEME-CLEAN
+```
+
+Run these commands from the repository root.
+
+```bash
 python -m pip install scikit-learn
 python research_evidence/verification/verify_predictions.py
 # Optional: reproduce both decision thresholds
@@ -43,4 +50,6 @@ This recomputes AUROC and average precision from archived labels and prediction 
 - [Architecture and training configuration](TECHNICAL_DOCUMENTATION.txt)
 - [Checkpoint verification](PROOF.md)
 
-The evaluation notebook loads the model definitions from the original training notebook. The frozen CLIP baseline uses the code in `src/`. The original Hateful Memes benchmark terms govern dataset access.
+For fresh inference, use Part A of the evaluation notebook. It checks the checkpoint against the manifest, imports the original model definitions and saves predictions in a new folder. The separate training notebook starts a new training run if you execute all its cells.
+
+The original Graphormer training source uses batch size 16 and gradient accumulation 2. The optional fine-tuned CLIP baseline uses batch size 2, accumulation 16 and mixed precision. The frozen CLIP baseline uses the code in `src/`. See the [evidence index](research_evidence/README.md) for file availability. The original Hateful Memes benchmark terms govern dataset access.

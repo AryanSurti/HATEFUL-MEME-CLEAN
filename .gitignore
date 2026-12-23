@@ -1,13 +1,30 @@
 # Python
 __pycache__/
-*.pyc
-*.pyo
+*.py[cod]
 .venv/
 venv/
 *.egg-info/
 
-# Data
+# Local data, notebook state and run bundles
 archive/
+/archive.zip
+/data/
+/img/
+/Hateful_Memes_Research_Results/
+/original_fp32_seed42_v1/
+/Ablations_seed*.zip
+.ipynb_checkpoints/
+.env
+.env.*
+!.env.example
+
+# The original root checkpoint is tracked by Git LFS
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+!/best_graphormer.pt
+/checkpoints/
 
 # IDE
 .vscode/
@@ -21,3 +38,6 @@ Thumbs.db
 # Outputs
 *.log
 test_predictions*.csv
+/v2_*_predictions.csv
+/v2_*_history.csv
+/v2_*_summary.json
