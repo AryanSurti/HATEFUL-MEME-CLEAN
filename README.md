@@ -65,6 +65,7 @@ This recomputes AUROC and average precision from archived labels and prediction 
 - [Checkpoint evaluation and CLIP baselines](research_evidence/notebooks/Hateful_Memes_Colab_Corrected.ipynb)
 - [Architecture and training configuration](TECHNICAL_DOCUMENTATION.txt)
 - [Checkpoint verification](PROOF.md)
+- [Download the five ablation and two CLIP baseline checkpoints](https://github.com/AryanSurti/HATEFUL-MEME-CLEAN/releases/tag/checkpoints-2026-12-23)
 
 For fresh inference, use Part A of the evaluation notebook. It checks the checkpoint against the manifest, imports the original model definitions and saves predictions in a new folder. The separate training notebook starts a new training run if you execute all its cells.
 

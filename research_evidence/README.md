@@ -17,7 +17,7 @@ Average precision from the saved development predictions is **0.70815**. The 500
 
 The [five ablations](ablations/README.md) use FP32, seed 42, batch size 16, gradient accumulation 2 and patience 8. The [run summary](ablations/results.csv) records the best development AUROC, best epoch, completed epochs and stopping status. Four runs reached the early-stopping condition. The global-context run was interrupted during epoch 18 and its result uses the 17 completed epochs.
 
-The original checkpoint predates this series. No additional full-model control was trained in this batch. The ablation folders contain the training source and logs. Weights and individual prediction scores for these runs are excluded.
+The original checkpoint predates this series. No additional full-model control was trained in this batch. The ablation folders contain training source, logs, and links to their verified checkpoints. Individual prediction scores for these runs are not included.
 
 ## Development-set operating points
 
@@ -51,9 +51,9 @@ The frozen CLIP evaluation produced 0.728904. Its checkpoint metadata records 0.
 
 ## Checkpoint availability
 
-The [manifest](verification/checkpoint_manifest.csv) lists three file identities. Only `best_graphormer.pt` has a Git LFS pointer in this public repository. Access to its binary depends on Git LFS availability. Neither CLIP baseline binary is included.
+The [manifest](verification/checkpoint_manifest.csv) lists eight file identities. Seven ablation and CLIP baseline binaries are published as [GitHub Release assets](https://github.com/AryanSurti/HATEFUL-MEME-CLEAN/releases/tag/checkpoints-2026-12-23). Each ablation folder links to its own checkpoint; the [CLIP baseline index](baselines/README.md) links to the two baseline files. The original `best_graphormer.pt` remains tracked by Git LFS; access depends on Git LFS availability.
 
-The frozen baseline was archived as `baseline_clip_mlp_seed42 (1).pt`. The evaluation notebook also accepts `baseline_clip_mlp_seed42.pt` after verifying the hash. The fine-tuned baseline has a separate history and summary. Batch size 2, accumulation 16 and mixed precision in Part D apply only to that baseline.
+The frozen baseline was archived as `baseline_clip_mlp_seed42 (1).pt` and published as `baseline_clip_mlp_seed42.pt` with identical bytes. The evaluation notebook also accepts `baseline_clip_mlp_seed42.pt` after verifying the hash. The fine-tuned baseline has a separate history and summary. Batch size 2, accumulation 16 and mixed precision in Part D apply only to that baseline.
 
 For a new evaluation, run Part A with trusted weights and an authorized dataset. The notebook writes each setup's outputs to a fresh folder under `Hateful_Memes_Research_Results/evaluations/` in My Drive. Keep the saved prediction CSVs in this repository unchanged when comparing new runs.
 

@@ -24,4 +24,6 @@ python verify_model.py
 
 The verifier checks the file size and SHA-256 against the archived manifest, without deserializing the checkpoint. A matching hash establishes file identity, not predictive performance. See [checkpoint manifest](research_evidence/verification/checkpoint_manifest.csv) and [archived evidence](research_evidence/README.md) for provenance.
 
+The five ablation checkpoints and the two CLIP baseline checkpoints are hosted in the [research checkpoint release](https://github.com/AryanSurti/HATEFUL-MEME-CLEAN/releases/tag/checkpoints-2026-12-23). Their exact hashes and sizes are recorded in the [manifest](research_evidence/verification/checkpoint_manifest.csv). The [ablation index](research_evidence/ablations/README.md) and [baseline index](research_evidence/baselines/README.md) map each file to the appropriate experiment.
+
 For inference, use the [evaluation notebook](research_evidence/notebooks/Hateful_Memes_Colab_Corrected.ipynb). It loads the architecture from [the original training notebook](Train_Graphormer_v2_Colab.ipynb). The test predictions have no labels, so test AUROC is unavailable.

@@ -24,6 +24,16 @@ The `no_global` run stopped manually during epoch 18. Only epochs 1–17 enter t
 
 The original checkpoint's recorded development AUROC of 0.749584 is a historical reference. These runs use the original nominal training settings. The series contains one seed and no new full-model control. The ranking describes these runs and cannot establish statistical significance or isolate a causal effect.
 
+## Checkpoint downloads
+
+The five selected checkpoint binaries are published as [GitHub Release assets](https://github.com/AryanSurti/HATEFUL-MEME-CLEAN/releases/tag/checkpoints-2026-12-23). Each download reference records the verified file identity, best epoch and score.
+
+- [no_bias checkpoint](no_bias/CHECKPOINT.md)
+- [no_ti_edges checkpoint](no_ti_edges/CHECKPOINT.md)
+- [no_global checkpoint](no_global/CHECKPOINT.md)
+- [no_conflict_loss_only checkpoint](no_conflict_loss_only/CHECKPOINT.md)
+- [no_graph checkpoint](no_graph/CHECKPOINT.md)
+
 ## Files and verification
 
 Each folder includes the original `training.py`, `settings.json` and `history.csv`. Four runs have a `summary.json`. The interrupted run has a `status.txt`. The [run table](results.csv) preserves the exported stopping status. The [combined table](../results.csv) also lists the original checkpoint and CLIP baselines.
